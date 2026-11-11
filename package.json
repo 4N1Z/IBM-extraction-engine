@@ -7,8 +7,8 @@
     "probe": "npm --prefix server run probe",
     "test": "npm --prefix server test",
     "eval": "npm --prefix server run eval",
-    "build": "npm --prefix server ci --include=dev && npm --prefix server run build",
-    "start": "npm --prefix server start"
+    "build": "npm --prefix server ci --include=dev && npm --prefix server run build && npm --prefix web ci --include=dev && npm --prefix web run build",
+    "start": "node start.mjs"
   },
   "devDependencies": {
     "concurrently": "^9.1.2"

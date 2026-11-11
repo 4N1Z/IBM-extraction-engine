@@ -111,14 +111,13 @@ If watsonx.ai refuses a request (quota, auth, rate limit that outlasts the retri
 
 ## Deploy (Railway)
 
-Two services from this one repo, each with its own **root directory**. Both build with Railpack and no Dockerfile. Node 22 is pinned by `.node-version`.
+**One service, repo root (no root directory).** `npm run build` installs and builds both apps. `npm start` (`start.mjs`) runs Next.js on the public `$PORT` and the engine privately on `localhost:4000` in the same container. Node 22 is pinned by `.node-version`.
 
-| Service | Root directory | Variables | Notes |
-|---|---|---|---|
-| `engine` | `server` | everything from `.env`, plus `DATA_DIR=/data` | Add a **volume** mounted at `/data` for the database, audit keys and `/demo` recordings. `npm run build` generates the sample PDFs. Leave it unexposed. |
-| `web` | `web` | `ENGINE_URL=http://${{engine.RAILWAY_PRIVATE_DOMAIN}}:${{engine.PORT}}`, `DEMO_PASSWORD=…` (optional `DEMO_USER`, default `revaik`) | Generate a public domain. `ENGINE_URL` is read at **build** time, so redeploy `web` after changing it. |
+- **Variables:** everything from `.env`, plus `DATA_DIR=/data` and `DEMO_PASSWORD=…` (optional `DEMO_USER`, default `revaik`). Do **not** set `PORT` or `ENGINE_URL`; Railway sets `PORT`, and the web app finds the engine on `localhost:4000`.
+- **Volume** mounted at `/data`: holds the database, audit keys and `/demo` recordings.
+- After the first deploy, record the `/demo` backups on the server (service shell: `npm --prefix server run demo:record`).
 
-Give the engine `PORT=4000` explicitly so the reference above resolves. After the first deploy, record the `/demo` backups against the hosted engine (for example from the engine service's shell: `npm run demo:record`).
+Splitting into two services also works: set root directory `server` for the engine and `web` for the UI, with `ENGINE_URL=http://${{engine.RAILWAY_PRIVATE_DOMAIN}}:${{engine.PORT}}` on the UI.
 
 ## Known gaps and honesty notes
 
