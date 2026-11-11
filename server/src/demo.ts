@@ -11,6 +11,7 @@
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { Router } from "express";
 import { config } from "./config.js";
 import * as audit from "./engine/audit.js";
@@ -19,6 +20,22 @@ import { finalize, values, type FileState } from "./engine/pipeline.js";
 import { fileDir, getFile, saveFile } from "./store.js";
 
 const DEMO_DIR = path.join(config.dataDir, "demo");
+// Built-in recordings shipped with the repo (synthetic shipments A, B, C), so a fresh
+// host has a demo before anyone records one. Page images render on first view.
+const SEED_DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "demo-seed");
+
+/** Copy any built-in recording that is missing (and was not deleted) into the demo folder. */
+export function seedSnapshots() {
+  if (!fs.existsSync(SEED_DIR)) return;
+  fs.mkdirSync(DEMO_DIR, { recursive: true });
+  for (const id of fs.readdirSync(SEED_DIR)) {
+    const dest = path.join(DEMO_DIR, id);
+    if (fs.existsSync(dest) || fs.existsSync(path.join(DEMO_DIR, `.removed-${id}`))) continue;
+    fs.mkdirSync(dest, { recursive: true });
+    // meta.json last: a snapshot is listed only once it is complete
+    for (const f of ["original.pdf", "parsed.json", "processed.json", "meta.json"]) fs.copyFileSync(path.join(SEED_DIR, id, f), path.join(dest, f));
+  }
+}
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 export interface SnapshotMeta {
@@ -91,7 +108,7 @@ export function runSnapshot(snapId: string, speed = 1): string {
   fs.mkdirSync(path.join(dest, "pages"), { recursive: true });
   fs.copyFileSync(path.join(dir, "original.pdf"), path.join(dest, "original.pdf"));
   fs.copyFileSync(path.join(dir, "parsed.json"), path.join(dest, "parsed.json"));
-  for (const f of fs.readdirSync(path.join(dir, "pages"))) fs.copyFileSync(path.join(dir, "pages", f), path.join(dest, "pages", f));
+  if (fs.existsSync(path.join(dir, "pages"))) for (const f of fs.readdirSync(path.join(dir, "pages"))) fs.copyFileSync(path.join(dir, "pages", f), path.join(dest, "pages", f));
 
   const s: FileState = {
     ...snap,
@@ -199,6 +216,8 @@ demoRouter.delete("/demo/snapshots/:id", (req, res) => {
   const dir = path.join(DEMO_DIR, req.params.id.replace(/[^a-z0-9_]/gi, ""));
   if (!fs.existsSync(path.join(dir, "meta.json"))) return res.status(404).json({ error: "Not found" });
   fs.rmSync(dir, { recursive: true, force: true });
+  // a deleted built-in recording stays deleted across restarts
+  if (fs.existsSync(path.join(SEED_DIR, path.basename(dir)))) fs.writeFileSync(path.join(DEMO_DIR, `.removed-${path.basename(dir)}`), "");
   res.json({ ok: true });
 });
 

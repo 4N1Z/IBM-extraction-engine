@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { api, type Snapshot } from "@/lib/api";
 import { Button, Dot, Tag, TopBar, ms } from "@/components/ui";
 
@@ -21,18 +21,23 @@ export default function DemoPage() {
   const [speed, setSpeed] = useState(1);
   const [busy, setBusy] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [loaded, setLoaded] = useState(false);
+  const [guided, setGuided] = useState(true);
 
   const load = useCallback(() => {
-    api.snapshots().then(setSnaps).catch(() => setError("The engine is not running. Start it with `npm run dev`."));
+    api.snapshots().then((s) => { setSnaps(s); setLoaded(true); }).catch(() => setError("The engine is not running. Start it with `npm run dev`."));
     api.recordable().then(setFiles).catch(() => {});
   }, []);
   useEffect(load, [load]);
 
-  const run = async (id: string) => {
+  // the main story: the planted-mismatch shipment if recorded, else the first recording
+  const main = snaps.find((s) => s.flagged.includes("R4")) ?? snaps[0];
+
+  const run = async (id: string, tour = guided) => {
     setBusy(id);
     try {
       const { file_id } = await api.runSnapshot(id, speed);
-      router.push(`/files/${file_id}`);
+      router.push(`/files/${file_id}${tour ? "?tour=1" : ""}`);
     } catch (e) {
       setError((e as Error).message);
       setBusy(null);
@@ -53,6 +58,16 @@ export default function DemoPage() {
 
   const recorded = new Set(snaps.map((s) => s.sourceFileId));
 
+  // /demo?start=1 (from "Watch again") starts the guided demo straight away
+  const autostarted = useRef(false);
+  useEffect(() => {
+    if (!loaded || !main || autostarted.current) return;
+    if (new URLSearchParams(window.location.search).get("start") === "1") {
+      autostarted.current = true;
+      run(main.id, true);
+    }
+  }, [loaded, main]); // eslint-disable-line react-hooks/exhaustive-deps
+
   return (
     <>
       <TopBar
@@ -71,16 +86,31 @@ export default function DemoPage() {
 
       <main className="mx-auto max-w-[1180px] px-5 pb-24">
         <section className="grid gap-8 pt-14 pb-10 md:grid-cols-[1.4fr_1fr] md:items-end">
-          <h1 className="headline text-[40px] leading-[1.05] md:text-[48px]">Replay a recorded run.</h1>
+          <div>
+            <h1 className="headline text-[40px] leading-[1.05] md:text-[48px]">Watch the engine work.</h1>
+            <div className="mt-6 flex flex-wrap items-center gap-3">
+              <Button variant="primary" className="!h-10 !px-5 !text-[14px]" disabled={!main || !!busy} onClick={() => main && run(main.id, true)}>
+                {busy && main && busy === main.id ? "Starting…" : "Play demo"}
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
+              </Button>
+              {main && <span className="text-[12.5px] text-muted">{main.label} · {ms(main.totalMs)} · plays by itself, about a minute</span>}
+            </div>
+          </div>
           <p className="max-w-[460px] text-[14px] leading-relaxed text-muted">
-            For when the venue network or IBM Cloud lets you down. The stages play back with the timings and results the engine
-            produced earlier. Corrections, approval, the signed audit trail and replay all run live. The file is marked as a recorded run.
+            A recorded engine run plays back stage by stage with its real timings, then the rest plays by itself: the evidence,
+            the cross-document checks, a correction, the approval and the signed audit trail. The file is marked as a recorded run.
           </p>
         </section>
 
         {error && <div className="mb-6 rounded-lg border border-danger/30 bg-danger/[0.06] px-4 py-3 text-[13px] text-danger">{error}</div>}
 
-        <div className="eyebrow mb-3">Recorded runs · {snaps.length}</div>
+        <div className="mb-3 flex items-center justify-between gap-3">
+          <span className="eyebrow">Recorded runs · {snaps.length}</span>
+          <label className="flex cursor-pointer items-center gap-2 text-[12.5px] text-muted">
+            <input type="checkbox" checked={guided} onChange={(e) => setGuided(e.target.checked)} className="accent-[var(--accent)]" />
+            Auto-play after the run
+          </label>
+        </div>
         {snaps.length === 0 ? (
           <div className="rounded-xl border border-dashed border-line px-6 py-10 text-center text-[13px] text-muted">
             Nothing recorded yet. Process a sample, then press <span className="text-ink">Save to demo</span> on the file, or record one below.
@@ -101,7 +131,7 @@ export default function DemoPage() {
                   <div className="flex gap-2"><dt className="w-20 text-faint">Engine</dt><dd className="truncate text-soft">{s.engine.reader.replace(/ibm\//g, "")}</dd></div>
                 </dl>
                 <div className="mt-5 flex items-center gap-2">
-                  <Button variant={s.flagged.includes("R4") ? "primary" : "secondary"} disabled={!!busy} onClick={() => run(s.id)}>
+                  <Button variant="secondary" disabled={!!busy} onClick={() => run(s.id)}>
                     {busy === s.id ? "Starting…" : "Run"}
                     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="m9 6 6 6-6 6" /></svg>
                   </Button>

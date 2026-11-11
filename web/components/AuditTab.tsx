@@ -53,6 +53,7 @@ export function AuditTab({ file, health }: { file: FileState; health: Health }) 
 
   return (
     <div className="mx-auto max-w-[1100px] px-6 py-8">
+      <div data-tour="audit-head">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <div className="eyebrow">Audit trail · {entries.length} entries</div>
@@ -60,8 +61,8 @@ export function AuditTab({ file, health }: { file: FileState; health: Health }) 
           <p className="mt-1.5 max-w-[620px] text-[13.5px] text-muted">Each entry is hashed with the one before it (SHA-256) and signed with an Ed25519 key. Change any line and the chain breaks.</p>
         </div>
         <div className="flex items-center gap-2">
-          {file.status === "approved" && <Button onClick={doReplay}>Replay</Button>}
-          <Button variant="primary" onClick={verify} disabled={verifying}>{verifying ? "Verifying…" : "Verify chain"}</Button>
+          {file.status === "approved" && <span data-tour="replay"><Button onClick={doReplay}>Replay</Button></span>}
+          <span data-tour="verify"><Button variant="primary" onClick={verify} disabled={verifying}>{verifying ? "Verifying…" : "Verify chain"}</Button></span>
         </div>
       </div>
 
@@ -90,6 +91,7 @@ export function AuditTab({ file, health }: { file: FileState; health: Health }) 
           {err && <div className="text-[13px] text-danger">{err}</div>}
         </div>
       )}
+      </div>
 
       <div className="mt-8 border-t border-line">
         {entries.map((e) => {

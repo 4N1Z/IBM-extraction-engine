@@ -45,11 +45,11 @@ export function FieldPanel({
       </div>
       <div className="min-h-0 flex-1 overflow-y-auto pb-10">
         <Group title="Header">
-          {spec.header.map((s) => {
+          {spec.header.map((s, n) => {
             const f = doc.header[s.key];
             const path = `${doc.type}.header.${s.key}`;
             if (!f || !show(f)) return null;
-            return <FieldRow key={path} file={file} path={path} label={s.label} kind={s.kind} f={f} active={selected === path} onSelect={onSelect} onCorrect={onCorrect} onAccept={onAccept} busy={busy} />;
+            return <FieldRow key={path} delay={n * 30} file={file} path={path} label={s.label} kind={s.kind} f={f} active={selected === path} onSelect={onSelect} onCorrect={onCorrect} onAccept={onAccept} busy={busy} />;
           })}
         </Group>
         {doc.lines.map((l, i) => {
@@ -59,7 +59,7 @@ export function FieldPanel({
           return (
             <Group key={i} title={`${spec.lineLabel} ${i + 1}`} sub={anchor ? String(anchor) : undefined}>
               {rows.map(({ s, f, path }) => (
-                <FieldRow key={path} file={file} path={path} label={s.label} kind={s.kind} f={f} active={selected === path} onSelect={onSelect} onCorrect={onCorrect} onAccept={onAccept} busy={busy} />
+                <FieldRow key={path} delay={Math.min(spec.header.length * 30 + (i * spec.line.length + spec.line.indexOf(s)) * 25, 1400)} file={file} path={path} label={s.label} kind={s.kind} f={f} active={selected === path} onSelect={onSelect} onCorrect={onCorrect} onAccept={onAccept} busy={busy} />
               ))}
             </Group>
           );
@@ -83,8 +83,9 @@ function Group({ title, sub, children }: { title: string; sub?: string; children
 }
 
 function FieldRow({
-  file, path, label, kind, f, active, onSelect, onCorrect, onAccept, busy,
+  file, path, label, kind, f, active, onSelect, onCorrect, onAccept, busy, delay = 0,
 }: {
+  delay?: number;
   file: FileState; path: string; label: string; kind: string; f: Field; active: boolean;
   onSelect: (p: string) => void; onCorrect: (p: string, v: string, r: string) => Promise<void>; onAccept: (p: string) => Promise<void>; busy: boolean;
 }) {
@@ -108,7 +109,7 @@ function FieldRow({
   };
 
   return (
-    <div ref={ref} className={`mx-2 rounded-lg transition-colors ${active ? "bg-surface ring-1 ring-line-strong" : "hover:bg-surface/60"}`}>
+    <div ref={ref} style={{ animationDelay: `${delay}ms` }} className={`rise mx-2 rounded-lg transition-colors ${active ? "bg-surface ring-1 ring-line-strong" : "hover:bg-surface/60"}`}>
       <button onClick={() => onSelect(path)} className="flex w-full items-center gap-3 px-2.5 py-2 text-left">
         <span className={`size-1.5 shrink-0 rounded-full ${touched.some((r) => r.severity === "error" && r.outcome === "fail") ? "bg-danger" : tone === "accent" ? "bg-faint" : tone === "link" ? "bg-link" : tone === "warn" ? "bg-warn" : "bg-danger"}`} />
         <div className="min-w-0 flex-1">

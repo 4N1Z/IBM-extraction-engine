@@ -71,6 +71,10 @@ export default function Home() {
             <h1 className="headline text-[42px] leading-[1.05] md:text-[52px]">
               Documents in.<br />Verified, structured data out.
             </h1>
+            <a href="/demo?start=1" className="mt-6 inline-flex h-10 items-center gap-2 rounded-full bg-pill px-5 text-[14px] text-pill-ink transition-colors hover:bg-white">
+              Play the demo
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
+            </a>
           </div>
           <p className="max-w-[440px] text-[15px] leading-relaxed text-muted">
             One shipment as one PDF: commercial invoice, packing list and bill of lading. Docling parses it, Granite fills the

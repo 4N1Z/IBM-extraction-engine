@@ -25,18 +25,19 @@ export function Checks({ file, health, onOpenField }: { file: FileState; health:
 
   return (
     <div className="grid h-full min-h-0 grid-cols-[minmax(320px,400px)_1fr]">
-      <div className="min-h-0 overflow-y-auto border-r border-line">
+      <div data-tour="checks-list" className="min-h-0 overflow-y-auto border-r border-line">
         <div className="flex h-10 items-center justify-between border-b border-line px-4">
           <span className="eyebrow">11 rule checks · plain code, no AI</span>
           <span className="font-mono text-[11px] text-muted">{passed}/11 pass</span>
         </div>
-        {file.rules.map((r) => {
+        {file.rules.map((r, n) => {
           const o = OUTCOME[r.outcome];
           return (
             <button
               key={r.id}
               onClick={() => setSel(r.id)}
-              className={`flex w-full items-start gap-3 border-b border-line px-4 py-3 text-left transition-colors ${sel === r.id ? "bg-surface" : "hover:bg-surface/50"}`}
+              style={{ animationDelay: `${n * 45}ms` }}
+              className={`rise flex w-full items-start gap-3 border-b border-line px-4 py-3 text-left transition-colors ${sel === r.id ? "bg-surface" : "hover:bg-surface/50"}`}
             >
               <span className={`mt-0.5 w-7 shrink-0 font-mono text-[11.5px] ${r.outcome === "pass" ? "text-faint" : o.tone === "danger" ? "text-danger" : "text-warn"}`}>{r.id}</span>
               <div className="min-w-0 flex-1">
@@ -53,7 +54,7 @@ export function Checks({ file, health, onOpenField }: { file: FileState; health:
         })}
       </div>
 
-      <div className="min-h-0 overflow-y-auto">{rule && <RuleDetail file={file} health={health} rule={rule} onOpenField={onOpenField} />}</div>
+      <div data-tour="rule-detail" className="min-h-0 overflow-y-auto">{rule && <RuleDetail file={file} health={health} rule={rule} onOpenField={onOpenField} />}</div>
     </div>
   );
 }

@@ -11,7 +11,7 @@ import { RULES } from "./engine/rules.js";
 import { SPECS, type DocType } from "./engine/schemas.js";
 import { decide, finalize, newState, normalizeFor, processFile, replay, rescore, type FileState } from "./engine/pipeline.js";
 import { fileDir, getFile, listFiles, saveFile, setPinned } from "./store.js";
-import { demoRouter } from "./demo.js";
+import { demoRouter, seedSnapshots } from "./demo.js";
 
 const app = express();
 app.use(cors());
@@ -60,6 +60,7 @@ app.get("/health", (_req, res) => {
 });
 
 app.use(demoRouter);
+seedSnapshots();
 
 /* ---------- samples ---------- */
 

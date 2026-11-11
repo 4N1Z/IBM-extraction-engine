@@ -1,0 +1,22 @@
+{
+  "id": "s_mwb245xwee1f",
+  "label": "Shipment B · planted mismatch",
+  "name": "shipment_b.pdf",
+  "recordedAt": "2026-11-10T19:02:05.339Z",
+  "sourceFileId": "f_mwb23ls3539670",
+  "totalMs": 25108,
+  "route": "review",
+  "flagged": [
+    "R4",
+    "R6"
+  ],
+  "pages": 6,
+  "engine": {
+    "parser": "Docling for IBM watsonx",
+    "reader": "ibm/granite-4-h-small",
+    "model": "ibm/granite-4-h-small",
+    "visionModel": "mistralai/mistral-small-3-1-24b-instruct-2503",
+    "watsonx": true,
+    "docling": true
+  }
+}

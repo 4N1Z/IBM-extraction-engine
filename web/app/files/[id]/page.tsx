@@ -7,9 +7,10 @@ import { AuditTab } from "@/components/AuditTab";
 import { Checks } from "@/components/Checks";
 import { FieldPanel } from "@/components/FieldPanel";
 import { OutputTab } from "@/components/OutputTab";
+import { Tour, type TourControls } from "@/components/Tour";
 import { PageViewer, type Box } from "@/components/PageViewer";
 import { Button, Dot, Modal, Tag, TopBar, ms } from "@/components/ui";
-import { DOC_ORDER, api, fieldAt, fmtValue, type FileState, type Health } from "@/lib/api";
+import { DOC_ORDER, api, fieldAt, fmtValue, pageUrl, type FileState, type Health } from "@/lib/api";
 
 type TabKey = "review" | "checks" | "audit" | "output";
 
@@ -26,6 +27,15 @@ export default function FilePage() {
   const [approveOpen, setApproveOpen] = useState(false);
   const [override, setOverride] = useState("");
   const [pinned, setPinned] = useState(false);
+  const [tour, setTour] = useState(false);
+
+  useEffect(() => { setTour(new URLSearchParams(window.location.search).get("tour") === "1"); }, []);
+  const exitTour = useCallback(() => {
+    setTour(false);
+    const u = new URL(window.location.href);
+    u.searchParams.delete("tour");
+    window.history.replaceState(null, "", u.toString());
+  }, []);
 
   useEffect(() => { api.health().then(setHealth).catch(() => setError("Engine not reachable")); }, []);
 
@@ -97,6 +107,22 @@ export default function FilePage() {
     setError(null);
     try { setFile(await fn()); } catch (e) { setError((e as Error).message); }
     setBusy(false);
+  };
+
+  const approve = useCallback(async (reason?: string) => {
+    setBusy(true);
+    setError(null);
+    try { setFile(await api.approve(id, reason)); setApproveOpen(false); setTab("output"); } catch (e) { setError((e as Error).message); }
+    setBusy(false);
+  }, [id]);
+
+  const tourCtl: TourControls = {
+    setTab,
+    openField,
+    correct: (p, v, r) => act(() => api.correct(id, p, v, r)),
+    openApprove: () => { setOverride(""); setApproveOpen(true); },
+    setOverride,
+    approve,
   };
 
   const boxes: Box[] = useMemo(() => {
@@ -207,7 +233,7 @@ export default function FilePage() {
           <div className="min-h-0 flex-1">
             {tab === "review" && doc && (
               <div className="grid h-full min-h-0 grid-cols-[230px_minmax(0,1fr)_minmax(340px,410px)]">
-                <aside className="min-h-0 overflow-y-auto border-r border-line">
+                <aside data-tour="docs" className="min-h-0 overflow-y-auto border-r border-line">
                   <div className="eyebrow px-4 pt-4 pb-2">Documents</div>
                   {docs.map((d) => {
                     const fields = [...Object.values(d.header), ...d.lines.flatMap((l) => Object.values(l))];
@@ -251,11 +277,11 @@ export default function FilePage() {
                   </div>
                 </aside>
 
-                <section className="min-h-0 border-r border-line">
+                <section data-tour="viewer" className="min-h-0 border-r border-line">
                   <PageViewer file={file} page={page} onPage={(n) => setPage(n)} boxes={boxes} />
                 </section>
 
-                <section className="min-h-0">
+                <section data-tour="fields" className="min-h-0">
                   <FieldPanel
                     file={file}
                     doc={doc}
@@ -271,12 +297,13 @@ export default function FilePage() {
             )}
             {tab === "checks" && <Checks file={file} health={health} onOpenField={openField} />}
             {tab === "audit" && <div className="h-full overflow-y-auto"><AuditTab file={file} health={health} /></div>}
-            {tab === "output" && <div className="h-full overflow-y-auto"><OutputTab file={file} /></div>}
+            {tab === "output" && <div className="h-full overflow-y-auto"><div data-tour="output"><OutputTab file={file} /></div></div>}
           </div>
         </>
       )}
 
       <Modal open={approveOpen} onClose={() => setApproveOpen(false)} title={openErrors.length ? "Approve with override" : "Approve file"}>
+        <div data-tour="approve">
         {openErrors.length ? (
           <>
             <p className="text-[14px] text-ink">{openErrors.length} error{openErrors.length > 1 ? "s are" : " is"} still open:</p>
@@ -302,16 +329,15 @@ export default function FilePage() {
           <Button
             variant="primary"
             disabled={busy || (openErrors.length > 0 && !override.trim())}
-            onClick={async () => {
-              await act(() => api.approve(file.id, override.trim() || undefined));
-              setApproveOpen(false);
-              setTab("output");
-            }}
+            onClick={() => approve(override.trim() || undefined)}
           >
             {openErrors.length ? "Approve with override" : "Approve and send"}
           </Button>
         </div>
+        </div>
       </Modal>
+
+      {tour && file.status !== "failed" && <Tour file={file} health={health} ctl={tourCtl} onExit={exitTour} />}
     </div>
   );
 }
@@ -338,7 +364,7 @@ function Pipeline({ file }: { file: FileState }) {
   const decision = processing ? null : file.status === "failed" ? (file.rejected ? "Not a shipment" : "Failed") : file.route === "straight-through" ? "Straight through" : "To a person";
 
   return (
-    <div className="shrink-0 border-b border-line px-5">
+    <div data-tour="pipeline" className="shrink-0 border-b border-line px-5">
       <div className="relative mx-auto flex max-w-[1680px] items-start py-3">
         <div className="absolute top-[19px] right-0 left-0 h-px bg-line" />
         {file.stages.map((s, i) => (
@@ -376,16 +402,69 @@ function Processing({ file }: { file: FileState }) {
     validate: "Eleven plain-code rules check totals, quantities, weights, containers, IDs and references across documents.",
     fallback: "A vision model takes a second look at scanned pages and low-confidence fields.",
   };
+  const fields = file.docs.reduce((n, d) => n + Object.keys(d.header).length + d.lines.reduce((m, l) => m + Object.keys(l).length, 0), 0);
+  const shownFields = useCountUp(fields, 1600);
+  const flagged = file.rules.filter((r) => r.outcome !== "pass").length;
   return (
-    <div className="dots flex flex-1 items-center justify-center">
-      <div className="max-w-[560px] px-6 text-center">
+    <div className="dots flex flex-1 flex-col items-center justify-center overflow-y-auto py-8">
+      <div className="max-w-[620px] px-6 text-center">
         <div className="flex items-center justify-center gap-2">
           <Dot tone="accent" pulse />
           <span className="eyebrow">{running ? running.label : "Starting"}</span>
         </div>
-        <p className="headline mt-4 text-[26px] leading-snug text-ink">{running ? NOTES[running.key] : "Receiving the file…"}</p>
+        <p key={running?.key} className="rise headline mt-4 text-[26px] leading-snug text-ink">{running ? NOTES[running.key] : "Receiving the file…"}</p>
         <p className="mt-4 font-mono text-[11.5px] text-faint">{file.name} · sha256 {file.sha256.slice(0, 16)}…</p>
       </div>
+
+      {/* live view of what the engine has produced so far */}
+      {file.pages.length > 0 && (
+        <div className="mt-10 flex max-w-[1100px] flex-wrap justify-center gap-3 px-6">
+          {file.pages.map((p, n) => (
+            <div key={p.page} className="rise w-[104px]" style={{ animationDelay: `${n * 90}ms` }}>
+              <div className="relative overflow-hidden rounded-md border border-line bg-white/95">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={pageUrl(file.id, p.page)} alt={`Page ${p.page}`} className="block aspect-[1/1.41] w-full object-cover object-top" />
+                {!p.label && <div className="scan absolute inset-x-0 h-6 bg-gradient-to-b from-transparent via-accent/30 to-transparent" style={{ animationDelay: `${n * 160}ms` }} />}
+              </div>
+              <div className="mt-1.5 flex items-center justify-between font-mono text-[10px]">
+                <span className="text-faint">P{p.page}{p.quality < 1 ? " · scan" : ""}</span>
+                {p.label && <span key={p.label} className="rise truncate pl-1 text-soft">{p.label.replace(/_/g, " ").replace("bill of lading", "B/L")}</span>}
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+      {(fields > 0 || file.rules.length > 0) && (
+        <div className="rise mt-8 flex items-center gap-6 font-mono text-[12px]">
+          {fields > 0 && <span className="text-soft"><span className="tabular text-ink">{shownFields}</span> fields extracted</span>}
+          {file.rules.length > 0 && (
+            <span className="flex items-center gap-1.5">
+              {file.rules.map((r, n) => (
+                <span key={r.id} title={`${r.id} ${r.name}`} style={{ animationDelay: `${n * 70}ms` }} className={`rise size-2 rounded-full ${r.outcome === "pass" ? "bg-soft" : r.outcome === "fail" && r.severity === "error" ? "bg-danger" : "bg-warn"}`} />
+              ))}
+              <span className="ml-1.5 text-soft">{file.rules.length} checks · {flagged ? `${flagged} flagged` : "all pass"}</span>
+            </span>
+          )}
+        </div>
+      )}
     </div>
   );
+}
+
+/** Counts up to the target so new numbers arrive the way they would live. */
+function useCountUp(target: number, duration: number) {
+  const [v, setV] = useState(0);
+  useEffect(() => {
+    if (!target) return setV(0);
+    const t0 = performance.now();
+    let raf = 0;
+    const tick = (t: number) => {
+      const k = Math.min((t - t0) / duration, 1);
+      setV(Math.round(target * (1 - Math.pow(1 - k, 3))));
+      if (k < 1) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [target, duration]);
+  return v;
 }

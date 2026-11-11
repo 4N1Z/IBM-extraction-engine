@@ -72,4 +72,6 @@ body {
 .box-in { animation: box-in 260ms cubic-bezier(.2,.8,.2,1); }
 @keyframes rise { from { opacity: 0; transform: translateY(6px) } to { opacity: 1; transform: none } }
 .rise { animation: rise 320ms cubic-bezier(.2,.8,.2,1) both; }
-@media (prefers-reduced-motion: reduce) { .pulse, .box-in, .rise { animation: none } }
+@keyframes scan { from { top: -24px } to { top: 100% } }
+.scan { animation: scan 1.6s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .pulse, .box-in, .rise, .scan { animation: none } }

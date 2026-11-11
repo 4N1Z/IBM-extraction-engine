@@ -1,0 +1,19 @@
+{
+  "id": "s_mwb23l81122a",
+  "label": "Shipment A · clean run",
+  "name": "shipment_a.pdf",
+  "recordedAt": "2026-11-10T19:01:39.197Z",
+  "sourceFileId": "f_mwb232kb1c4d74",
+  "totalMs": 23870,
+  "route": "straight-through",
+  "flagged": [],
+  "pages": 6,
+  "engine": {
+    "parser": "Docling for IBM watsonx",
+    "reader": "ibm/granite-4-h-small",
+    "model": "ibm/granite-4-h-small",
+    "visionModel": "mistralai/mistral-small-3-1-24b-instruct-2503",
+    "watsonx": true,
+    "docling": true
+  }
+}
