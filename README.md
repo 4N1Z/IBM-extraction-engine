@@ -109,6 +109,17 @@ The trial plan allows 2 requests per second, and it also has a **token quota**. 
 
 If watsonx.ai refuses a request (quota, auth, rate limit that outlasts the retries, or no network), the engine pauses watsonx.ai, for 60 min on a quota error and less for the others. In that time the file still runs, on Docling and the deterministic reader. Nothing pretends otherwise: the header chip reads "Granite unavailable · offline reader", the file's Extract row says why, and the Vision check is marked skipped. The upload pack reads 100% in this mode too. Shipment C (the scan) needs a model, so use `/demo` for it.
 
+## Deploy (Railway)
+
+Two services from this one repo, each with its own **root directory**. Both build with Railpack and no Dockerfile. Node 22 is pinned by `.node-version`.
+
+| Service | Root directory | Variables | Notes |
+|---|---|---|---|
+| `engine` | `server` | everything from `.env`, plus `DATA_DIR=/data` | Add a **volume** mounted at `/data` for the database, audit keys and `/demo` recordings. `npm run build` generates the sample PDFs. Leave it unexposed. |
+| `web` | `web` | `ENGINE_URL=http://${{engine.RAILWAY_PRIVATE_DOMAIN}}:${{engine.PORT}}`, `DEMO_PASSWORD=…` (optional `DEMO_USER`, default `revaik`) | Generate a public domain. `ENGINE_URL` is read at **build** time, so redeploy `web` after changing it. |
+
+Give the engine `PORT=4000` explicitly so the reference above resolves. After the first deploy, record the `/demo` backups against the hosted engine (for example from the engine service's shell: `npm run demo:record`).
+
 ## Known gaps and honesty notes
 
 - **Granite-Docling.** The hosted Docling service runs its standard layout + OCR pipeline. The API docs list no VLM pipeline option, so do not claim Granite-Docling-258M unless it is confirmed with IBM or run locally.

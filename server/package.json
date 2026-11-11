@@ -12,7 +12,8 @@
     "probe": "tsx scripts/probe.ts",
     "demo:record": "tsx scripts/record-demo.ts",
     "demo:check": "tsx scripts/check-demo.ts",
-    "upload:check": "tsx scripts/check-upload.ts"
+    "upload:check": "tsx scripts/check-upload.ts",
+    "build": "tsx samples/generate.ts --if-missing"
   },
   "keywords": [],
   "author": "",
@@ -38,5 +39,8 @@
     "@types/pdfkit": "^0.17.7",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2"
+  },
+  "engines": {
+    "node": ">=22.13"
   }
 }

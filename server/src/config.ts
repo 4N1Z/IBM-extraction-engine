@@ -1,15 +1,21 @@
+import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import dotenv from "dotenv";
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
-dotenv.config({ path: [path.join(ROOT, ".env"), path.join(ROOT, "server", ".env")], quiet: true } as any);
+const SERVER = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+// In the repo, the root is one level above server/. When hosted with server/ as the
+// root directory (e.g. Railway), there is no repo root, so everything lives in server/.
+const IN_REPO = fs.existsSync(path.join(SERVER, "..", "web", "package.json"));
+const ROOT = IN_REPO ? path.resolve(SERVER, "..") : SERVER;
+dotenv.config({ path: [path.join(ROOT, ".env"), path.join(SERVER, ".env")], quiet: true } as any);
 const env = (k: string, d = "") => (process.env[k] ?? d).trim();
 
 export const config = {
   root: ROOT,
   dataDir: path.resolve(ROOT, env("DATA_DIR", "data")),
-  samplesDir: path.join(ROOT, "samples"),
+  // repo: <root>/samples (committed); hosted: server/samples/out, built by `npm run build`
+  samplesDir: path.resolve(env("SAMPLES_DIR") || (IN_REPO ? path.join(ROOT, "samples") : path.join(SERVER, "samples", "out"))),
   port: Number(env("PORT", "4000")),
 
   watsonx: {

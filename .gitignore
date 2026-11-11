@@ -8,3 +8,4 @@ web.log
 logs-engine.txt
 *.log
 pitch/
+server/samples/out/

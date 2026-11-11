@@ -7,15 +7,19 @@
  */
 import fs from "node:fs";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
 import PDFDocument from "pdfkit";
 import { PDFDocument as LibDoc } from "pdf-lib";
 import { createCanvas, loadImage } from "@napi-rs/canvas";
 import { renderPages } from "../src/engine/pdf.js";
+import { config } from "../src/config.js";
 import { derive, SHIPMENTS, type Shipment } from "./data.js";
 
-const HERE = path.dirname(fileURLToPath(import.meta.url));
-const OUT = path.resolve(HERE, "../../samples");
+const OUT = config.samplesDir;
+// `--if-missing` (used by the hosted build) skips work when the samples already exist
+if (process.argv.includes("--if-missing") && fs.existsSync(path.join(OUT, "shipment_a.pdf"))) {
+  console.log(`samples already in ${OUT}`);
+  process.exit(0);
+}
 fs.mkdirSync(OUT, { recursive: true });
 
 const fmt = (n: number, d = 0) => n.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
@@ -358,7 +362,7 @@ async function scanify(pdf: Buffer, order: number[]): Promise<Buffer> {
   return Buffer.from(await out.save());
 }
 
-const only = process.argv.slice(2);
+const only = process.argv.slice(2).filter((a) => !a.startsWith("--"));
 const UPLOAD = path.join(OUT, "upload");
 fs.mkdirSync(UPLOAD, { recursive: true });
 for (const s of SHIPMENTS) {
