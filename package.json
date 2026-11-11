@@ -1,0 +1,14 @@
+{
+  "name": "revaik-trade-extract-demo",
+  "private": true,
+  "scripts": {
+    "setup": "npm install && npm --prefix server install && npm --prefix web install && npm --prefix server run samples",
+    "dev": "concurrently -k -n engine,web -c green,gray \"npm --prefix server run dev\" \"npm --prefix web run dev\"",
+    "probe": "npm --prefix server run probe",
+    "test": "npm --prefix server test",
+    "eval": "npm --prefix server run eval"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}

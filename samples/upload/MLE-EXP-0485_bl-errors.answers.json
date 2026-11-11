@@ -1,0 +1,126 @@
+{
+  "shipment": "w",
+  "purpose": "Upload · wrong consignee and container",
+  "note": "The bill of lading names a different consignee and one container number fails its check digit.",
+  "demo": false,
+  "expect": {
+    "flagged": [
+      "R7",
+      "R10"
+    ],
+    "route": "review"
+  },
+  "invoice": {
+    "header": {
+      "invoice_no": "MLE/EXP/2026/0485",
+      "invoice_date": "2026-11-12",
+      "exporter_name": "Malabar Leafware Exports",
+      "exporter_address": "14/220 Industrial Estate, Kalamassery, Kochi, Kerala 683104, India",
+      "exporter_gstin": "32AAMFM4821Q1ZV",
+      "exporter_iec": "AAMFM4821Q",
+      "consignee_name": "Gulf Hospitality Supplies LLC",
+      "consignee_address": "Warehouse 7, Al Quoz Industrial Area 3, Dubai, United Arab Emirates",
+      "buyer_order_no": "GHS/PO/7880",
+      "incoterm": "CIF Jebel Ali",
+      "currency": "USD",
+      "port_of_loading": "INCOK",
+      "port_of_discharge": "AEJEA",
+      "country_of_origin": "India",
+      "final_destination": "Dubai, United Arab Emirates",
+      "total_amount": 25480,
+      "total_quantity": 5800
+    },
+    "lines": [
+      {
+        "line_no": 1,
+        "description": "Areca Leaf Round Plate 10 inch",
+        "hs_code": "44219990",
+        "quantity": 5000,
+        "unit": "CTN",
+        "unit_price": 4.2,
+        "amount": 21000
+      },
+      {
+        "line_no": 2,
+        "description": "Areca Leaf Rectangular Tray 12x8 inch",
+        "hs_code": "44219990",
+        "quantity": 800,
+        "unit": "CTN",
+        "unit_price": 5.6,
+        "amount": 4480
+      }
+    ]
+  },
+  "packing_list": {
+    "header": {
+      "packing_list_no": "MLE/PL/2026/0485",
+      "date": "2026-11-13",
+      "invoice_no_ref": "MLE/EXP/2026/0485",
+      "exporter_name": "Malabar Leafware Exports",
+      "consignee_name": "Gulf Hospitality Supplies LLC",
+      "total_packages": 5800,
+      "total_net_weight_kg": 26500,
+      "total_gross_weight_kg": 28820,
+      "container_nos": [
+        "ASLU5512606",
+        "ASLU5512612"
+      ]
+    },
+    "lines": [
+      {
+        "line_no": 1,
+        "description": "Areca Leaf Round Plate 10 inch",
+        "hs_code": "44219990",
+        "quantity": 5000,
+        "unit": "CTN",
+        "packages": 5000,
+        "net_weight_kg": 22500,
+        "gross_weight_kg": 24500,
+        "carton_marks": "MLE/GHS/RP10"
+      },
+      {
+        "line_no": 2,
+        "description": "Areca Leaf Rectangular Tray 12x8 inch",
+        "hs_code": "44219990",
+        "quantity": 800,
+        "unit": "CTN",
+        "packages": 800,
+        "net_weight_kg": 4000,
+        "gross_weight_kg": 4320,
+        "carton_marks": "MLE/GHS/RT12"
+      }
+    ]
+  },
+  "bill_of_lading": {
+    "header": {
+      "bl_no": "ASLCOK2611297",
+      "bl_date": "2026-11-17",
+      "shipped_on_board_date": "2026-11-17",
+      "shipper_name": "Malabar Leafware Exports",
+      "consignee_name": "Gulf Horizon Trading FZE",
+      "notify_party": "Al Noor Clearing & Forwarding LLC",
+      "vessel": "MV MALABAR PEARL",
+      "voyage": "129W",
+      "port_of_loading": "INCOK",
+      "port_of_discharge": "AEJEA",
+      "invoice_no_ref": "MLE/EXP/2026/0485",
+      "total_packages": 5800,
+      "gross_weight_kg": 28820,
+      "freight_terms": "Freight Prepaid"
+    },
+    "lines": [
+      {
+        "container_no": "ASLU5512606",
+        "seal_no": "ASL0926014",
+        "packages": 2900,
+        "gross_weight_kg": 14410
+      },
+      {
+        "container_no": "ASLU5512612",
+        "seal_no": "ASL0926015",
+        "packages": 2900,
+        "gross_weight_kg": 14410
+      }
+    ]
+  }
+}

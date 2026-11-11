@@ -1,0 +1,13 @@
+import type { NextConfig } from "next";
+
+const API = process.env.ENGINE_URL ?? "http://localhost:4000";
+
+const nextConfig: NextConfig = {
+  devIndicators: false,
+  // the browser talks to /api; Next forwards to the Express engine
+  async rewrites() {
+    return [{ source: "/api/:path*", destination: `${API}/:path*` }];
+  },
+};
+
+export default nextConfig;

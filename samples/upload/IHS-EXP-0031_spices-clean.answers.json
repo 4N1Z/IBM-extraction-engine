@@ -1,0 +1,116 @@
+{
+  "shipment": "x",
+  "purpose": "Upload · new exporter (spices)",
+  "note": "A different exporter, product and port: cardamom by the kilo to Jeddah, packed in 50 kg bags. Should pass.",
+  "demo": false,
+  "expect": {
+    "flagged": [],
+    "route": "straight-through"
+  },
+  "invoice": {
+    "header": {
+      "invoice_no": "IHS/EXP/26-27/0031",
+      "invoice_date": "2026-11-05",
+      "exporter_name": "Idukki Highland Spices Pvt Ltd",
+      "exporter_address": "Survey 118/4, Spices Park, Puttady, Idukki, Kerala 685551, India",
+      "exporter_gstin": "32AADCI7736K1ZE",
+      "exporter_iec": "AADCI7736K",
+      "consignee_name": "Al Rawdah Foodstuff Trading Co",
+      "consignee_address": "King Abdulaziz Road, Al Baghdadiyah, Jeddah 21422, Saudi Arabia",
+      "buyer_order_no": "ARF-PO-2026-118",
+      "incoterm": "CFR Jeddah",
+      "currency": "USD",
+      "port_of_loading": "INCOK",
+      "port_of_discharge": "SAJED",
+      "country_of_origin": "India",
+      "final_destination": "Jeddah, Saudi Arabia",
+      "total_amount": 142250,
+      "total_quantity": 7000
+    },
+    "lines": [
+      {
+        "line_no": 1,
+        "description": "Green Cardamom 8 mm Bold",
+        "hs_code": "09083120",
+        "quantity": 4000,
+        "unit": "KGS",
+        "unit_price": 21.5,
+        "amount": 86000
+      },
+      {
+        "line_no": 2,
+        "description": "Green Cardamom 7 mm Extra",
+        "hs_code": "09083120",
+        "quantity": 3000,
+        "unit": "KGS",
+        "unit_price": 18.75,
+        "amount": 56250
+      }
+    ]
+  },
+  "packing_list": {
+    "header": {
+      "packing_list_no": "IHS/PL/26-27/0031",
+      "date": "2026-11-06",
+      "invoice_no_ref": "IHS/EXP/26-27/0031",
+      "exporter_name": "Idukki Highland Spices Pvt Ltd",
+      "consignee_name": "Al Rawdah Foodstuff Trading Co",
+      "total_packages": 140,
+      "total_net_weight_kg": 7000,
+      "total_gross_weight_kg": 7084,
+      "container_nos": [
+        "ASLU5388455"
+      ]
+    },
+    "lines": [
+      {
+        "line_no": 1,
+        "description": "Green Cardamom 8 mm Bold",
+        "hs_code": "09083120",
+        "quantity": 4000,
+        "unit": "KGS",
+        "packages": 80,
+        "net_weight_kg": 4000,
+        "gross_weight_kg": 4048,
+        "carton_marks": "ARF/CARD/8MM"
+      },
+      {
+        "line_no": 2,
+        "description": "Green Cardamom 7 mm Extra",
+        "hs_code": "09083120",
+        "quantity": 3000,
+        "unit": "KGS",
+        "packages": 60,
+        "net_weight_kg": 3000,
+        "gross_weight_kg": 3036,
+        "carton_marks": "ARF/CARD/7MM"
+      }
+    ]
+  },
+  "bill_of_lading": {
+    "header": {
+      "bl_no": "ASLCOK2611140",
+      "bl_date": "2026-11-11",
+      "shipped_on_board_date": "2026-11-11",
+      "shipper_name": "Idukki Highland Spices Pvt Ltd",
+      "consignee_name": "Al Rawdah Foodstuff Trading Co",
+      "notify_party": "Red Sea Clearing Agency",
+      "vessel": "MV KAVERI STAR",
+      "voyage": "052W",
+      "port_of_loading": "INCOK",
+      "port_of_discharge": "SAJED",
+      "invoice_no_ref": "IHS/EXP/26-27/0031",
+      "total_packages": 140,
+      "gross_weight_kg": 7084,
+      "freight_terms": "Freight Prepaid"
+    },
+    "lines": [
+      {
+        "container_no": "ASLU5388455",
+        "seal_no": "ASL0924876",
+        "packages": 140,
+        "gross_weight_kg": 7084
+      }
+    ]
+  }
+}

@@ -1,0 +1,163 @@
+{
+  "shipment": "a",
+  "purpose": "The clean run",
+  "note": "Digital PDFs. Every rule passes, so the file goes straight through.",
+  "demo": true,
+  "expect": {
+    "flagged": [],
+    "route": "straight-through"
+  },
+  "invoice": {
+    "header": {
+      "invoice_no": "MLE/EXP/2026/0412",
+      "invoice_date": "2026-10-14",
+      "exporter_name": "Malabar Leafware Exports",
+      "exporter_address": "14/220 Industrial Estate, Kalamassery, Kochi, Kerala 683104, India",
+      "exporter_gstin": "32AAMFM4821Q1ZV",
+      "exporter_iec": "AAMFM4821Q",
+      "consignee_name": "Gulf Hospitality Supplies LLC",
+      "consignee_address": "Warehouse 7, Al Quoz Industrial Area 3, Dubai, United Arab Emirates",
+      "buyer_order_no": "GHS/PO/7781",
+      "incoterm": "CIF Jebel Ali",
+      "currency": "USD",
+      "port_of_loading": "INCOK",
+      "port_of_discharge": "AEJEA",
+      "country_of_origin": "India",
+      "final_destination": "Dubai, United Arab Emirates",
+      "total_amount": 38905,
+      "total_quantity": 10300
+    },
+    "lines": [
+      {
+        "line_no": 1,
+        "description": "Areca Leaf Round Plate 10 inch",
+        "hs_code": "44219990",
+        "quantity": 5000,
+        "unit": "CTN",
+        "unit_price": 4.2,
+        "amount": 21000
+      },
+      {
+        "line_no": 2,
+        "description": "Areca Leaf Round Plate 8 inch",
+        "hs_code": "44219990",
+        "quantity": 3000,
+        "unit": "CTN",
+        "unit_price": 3.1,
+        "amount": 9300
+      },
+      {
+        "line_no": 3,
+        "description": "Areca Leaf Square Bowl 6 inch",
+        "hs_code": "44219990",
+        "quantity": 1500,
+        "unit": "CTN",
+        "unit_price": 2.75,
+        "amount": 4125
+      },
+      {
+        "line_no": 4,
+        "description": "Areca Leaf Rectangular Tray 12x8 inch",
+        "hs_code": "44219990",
+        "quantity": 800,
+        "unit": "CTN",
+        "unit_price": 5.6,
+        "amount": 4480
+      }
+    ]
+  },
+  "packing_list": {
+    "header": {
+      "packing_list_no": "MLE/PL/2026/0412",
+      "date": "2026-10-16",
+      "invoice_no_ref": "MLE/EXP/2026/0412",
+      "exporter_name": "Malabar Leafware Exports",
+      "consignee_name": "Gulf Hospitality Supplies LLC",
+      "total_packages": 10300,
+      "total_net_weight_kg": 39100,
+      "total_gross_weight_kg": 42920,
+      "container_nos": [
+        "ASLU4821067",
+        "ASLU4821072"
+      ]
+    },
+    "lines": [
+      {
+        "line_no": 1,
+        "description": "Areca Leaf Round Plate 10 inch",
+        "hs_code": "44219990",
+        "quantity": 5000,
+        "unit": "CTN",
+        "packages": 5000,
+        "net_weight_kg": 22500,
+        "gross_weight_kg": 24500,
+        "carton_marks": "MLE/GHS/RP10"
+      },
+      {
+        "line_no": 2,
+        "description": "Areca Leaf Round Plate 8 inch",
+        "hs_code": "44219990",
+        "quantity": 3000,
+        "unit": "CTN",
+        "packages": 3000,
+        "net_weight_kg": 9600,
+        "gross_weight_kg": 10650,
+        "carton_marks": "MLE/GHS/RP08"
+      },
+      {
+        "line_no": 3,
+        "description": "Areca Leaf Square Bowl 6 inch",
+        "hs_code": "44219990",
+        "quantity": 1500,
+        "unit": "CTN",
+        "packages": 1500,
+        "net_weight_kg": 3000,
+        "gross_weight_kg": 3450,
+        "carton_marks": "MLE/GHS/SB06"
+      },
+      {
+        "line_no": 4,
+        "description": "Areca Leaf Rectangular Tray 12x8 inch",
+        "hs_code": "44219990",
+        "quantity": 800,
+        "unit": "CTN",
+        "packages": 800,
+        "net_weight_kg": 4000,
+        "gross_weight_kg": 4320,
+        "carton_marks": "MLE/GHS/RT12"
+      }
+    ]
+  },
+  "bill_of_lading": {
+    "header": {
+      "bl_no": "ASLCOK2610458",
+      "bl_date": "2026-10-21",
+      "shipped_on_board_date": "2026-10-21",
+      "shipper_name": "Malabar Leafware Exports",
+      "consignee_name": "Gulf Hospitality Supplies LLC",
+      "notify_party": "Al Noor Clearing & Forwarding LLC",
+      "vessel": "MV KAVERI STAR",
+      "voyage": "042W",
+      "port_of_loading": "INCOK",
+      "port_of_discharge": "AEJEA",
+      "invoice_no_ref": "MLE/EXP/2026/0412",
+      "total_packages": 10300,
+      "gross_weight_kg": 42920,
+      "freight_terms": "Freight Prepaid"
+    },
+    "lines": [
+      {
+        "container_no": "ASLU4821067",
+        "seal_no": "ASL0918841",
+        "packages": 5150,
+        "gross_weight_kg": 21460
+      },
+      {
+        "container_no": "ASLU4821072",
+        "seal_no": "ASL0918842",
+        "packages": 5150,
+        "gross_weight_kg": 21460
+      }
+    ]
+  }
+}

@@ -1,0 +1,143 @@
+{
+  "shipment": "c",
+  "purpose": "The hard file (scanned)",
+  "note": "Printed-and-scanned look, skewed, a stamp over one value, pages shuffled.",
+  "demo": true,
+  "expect": {
+    "flagged": [],
+    "route": "review"
+  },
+  "invoice": {
+    "header": {
+      "invoice_no": "MLE/EXP/2026/0436",
+      "invoice_date": "2026-11-02",
+      "exporter_name": "Malabar Leafware Exports",
+      "exporter_address": "14/220 Industrial Estate, Kalamassery, Kochi, Kerala 683104, India",
+      "exporter_gstin": "32AAMFM4821Q1ZV",
+      "exporter_iec": "AAMFM4821Q",
+      "consignee_name": "Gulf Hospitality Supplies LLC",
+      "consignee_address": "Warehouse 7, Al Quoz Industrial Area 3, Dubai, United Arab Emirates",
+      "buyer_order_no": "GHS/PO/7822",
+      "incoterm": "CIF Jebel Ali",
+      "currency": "USD",
+      "port_of_loading": "INCOK",
+      "port_of_discharge": "AEJEA",
+      "country_of_origin": "India",
+      "final_destination": "Dubai, United Arab Emirates",
+      "total_amount": 32420,
+      "total_quantity": 8000
+    },
+    "lines": [
+      {
+        "line_no": 1,
+        "description": "Areca Leaf Round Plate 10 inch",
+        "hs_code": "44219990",
+        "quantity": 4200,
+        "unit": "CTN",
+        "unit_price": 4.2,
+        "amount": 17640
+      },
+      {
+        "line_no": 2,
+        "description": "Areca Leaf Round Plate 8 inch",
+        "hs_code": "44219990",
+        "quantity": 2600,
+        "unit": "CTN",
+        "unit_price": 3.1,
+        "amount": 8060
+      },
+      {
+        "line_no": 3,
+        "description": "Areca Leaf Rectangular Tray 12x8 inch",
+        "hs_code": "44219990",
+        "quantity": 1200,
+        "unit": "CTN",
+        "unit_price": 5.6,
+        "amount": 6720
+      }
+    ]
+  },
+  "packing_list": {
+    "header": {
+      "packing_list_no": "MLE/PL/2026/0436",
+      "date": "2026-11-03",
+      "invoice_no_ref": "MLE/EXP/2026/0436",
+      "exporter_name": "Malabar Leafware Exports",
+      "consignee_name": "Gulf Hospitality Supplies LLC",
+      "total_packages": 8000,
+      "total_net_weight_kg": 33220,
+      "total_gross_weight_kg": 36290,
+      "container_nos": [
+        "ASLU5018846",
+        "ASLU5018851"
+      ]
+    },
+    "lines": [
+      {
+        "line_no": 1,
+        "description": "Areca Leaf Round Plate 10 inch",
+        "hs_code": "44219990",
+        "quantity": 4200,
+        "unit": "CTN",
+        "packages": 4200,
+        "net_weight_kg": 18900,
+        "gross_weight_kg": 20580,
+        "carton_marks": "MLE/GHS/RP10"
+      },
+      {
+        "line_no": 2,
+        "description": "Areca Leaf Round Plate 8 inch",
+        "hs_code": "44219990",
+        "quantity": 2600,
+        "unit": "CTN",
+        "packages": 2600,
+        "net_weight_kg": 8320,
+        "gross_weight_kg": 9230,
+        "carton_marks": "MLE/GHS/RP08"
+      },
+      {
+        "line_no": 3,
+        "description": "Areca Leaf Rectangular Tray 12x8 inch",
+        "hs_code": "44219990",
+        "quantity": 1200,
+        "unit": "CTN",
+        "packages": 1200,
+        "net_weight_kg": 6000,
+        "gross_weight_kg": 6480,
+        "carton_marks": "MLE/GHS/RT12"
+      }
+    ]
+  },
+  "bill_of_lading": {
+    "header": {
+      "bl_no": "ASLCOK2611032",
+      "bl_date": "2026-11-07",
+      "shipped_on_board_date": "2026-11-07",
+      "shipper_name": "Malabar Leafware Exports",
+      "consignee_name": "Gulf Hospitality Supplies LLC",
+      "notify_party": "Al Noor Clearing & Forwarding LLC",
+      "vessel": "MV KAVERI STAR",
+      "voyage": "046W",
+      "port_of_loading": "INCOK",
+      "port_of_discharge": "AEJEA",
+      "invoice_no_ref": "MLE/EXP/2026/0436",
+      "total_packages": 8000,
+      "gross_weight_kg": 36290,
+      "freight_terms": "Freight Prepaid"
+    },
+    "lines": [
+      {
+        "container_no": "ASLU5018846",
+        "seal_no": "ASL0921560",
+        "packages": 4160,
+        "gross_weight_kg": 18871
+      },
+      {
+        "container_no": "ASLU5018851",
+        "seal_no": "ASL0921561",
+        "packages": 3840,
+        "gross_weight_kg": 17419
+      }
+    ]
+  }
+}

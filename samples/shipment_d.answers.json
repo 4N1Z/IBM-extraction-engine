@@ -1,0 +1,136 @@
+{
+  "shipment": "d",
+  "purpose": "Another exporter, another layout",
+  "note": "Coir mats to Rotterdam in EUR. Boxed invoice template, US-style dates, pieces packed 20 to a carton. Should pass.",
+  "demo": false,
+  "expect": {
+    "flagged": [],
+    "route": "straight-through"
+  },
+  "invoice": {
+    "header": {
+      "invoice_no": "KCC/26-27/EX/0089",
+      "invoice_date": "2026-10-27",
+      "exporter_name": "Kerala Coir Crafts Pvt Ltd",
+      "exporter_address": "Plot 22, Coir Park, Alappuzha, Kerala 688012, India",
+      "exporter_gstin": "32AAGCK5512M1ZJ",
+      "exporter_iec": "AAGCK5512M",
+      "consignee_name": "Rotterdam Home Goods BV",
+      "consignee_address": "Waalhaven Zuidzijde 41, 3089 JH Rotterdam, Netherlands",
+      "buyer_order_no": "RHG-PO-55120",
+      "incoterm": "FOB Cochin",
+      "currency": "EUR",
+      "port_of_loading": "INCOK",
+      "port_of_discharge": "NLRTM",
+      "country_of_origin": "India",
+      "final_destination": "Rotterdam, Netherlands",
+      "total_amount": 25680,
+      "total_quantity": 4800
+    },
+    "lines": [
+      {
+        "line_no": 1,
+        "description": "Coir Door Mat Natural 40x60 cm",
+        "hs_code": "57021000",
+        "quantity": 2400,
+        "unit": "PCS",
+        "unit_price": 3.85,
+        "amount": 9240
+      },
+      {
+        "line_no": 2,
+        "description": "Coir Door Mat Printed 45x75 cm",
+        "hs_code": "57021000",
+        "quantity": 1800,
+        "unit": "PCS",
+        "unit_price": 5.4,
+        "amount": 9720
+      },
+      {
+        "line_no": 3,
+        "description": "Coir Runner Natural 60x180 cm",
+        "hs_code": "57021000",
+        "quantity": 600,
+        "unit": "PCS",
+        "unit_price": 11.2,
+        "amount": 6720
+      }
+    ]
+  },
+  "packing_list": {
+    "header": {
+      "packing_list_no": "KCC/26-27/PL/0089",
+      "date": "2026-10-28",
+      "invoice_no_ref": "KCC/26-27/EX/0089",
+      "exporter_name": "Kerala Coir Crafts Pvt Ltd",
+      "consignee_name": "Rotterdam Home Goods BV",
+      "total_packages": 420,
+      "total_net_weight_kg": 6810,
+      "total_gross_weight_kg": 7308,
+      "container_nos": [
+        "LSSU3055128"
+      ]
+    },
+    "lines": [
+      {
+        "line_no": 1,
+        "description": "Coir Door Mat Natural 40x60 cm",
+        "hs_code": "57021000",
+        "quantity": 2400,
+        "unit": "PCS",
+        "packages": 120,
+        "net_weight_kg": 1920,
+        "gross_weight_kg": 2064,
+        "carton_marks": "RHG/NAT/4060"
+      },
+      {
+        "line_no": 2,
+        "description": "Coir Door Mat Printed 45x75 cm",
+        "hs_code": "57021000",
+        "quantity": 1800,
+        "unit": "PCS",
+        "packages": 180,
+        "net_weight_kg": 2610,
+        "gross_weight_kg": 2808,
+        "carton_marks": "RHG/PRT/4575"
+      },
+      {
+        "line_no": 3,
+        "description": "Coir Runner Natural 60x180 cm",
+        "hs_code": "57021000",
+        "quantity": 600,
+        "unit": "PCS",
+        "packages": 120,
+        "net_weight_kg": 2280,
+        "gross_weight_kg": 2436,
+        "carton_marks": "RHG/RUN/6018"
+      }
+    ]
+  },
+  "bill_of_lading": {
+    "header": {
+      "bl_no": "LSSCOK0045721",
+      "bl_date": "2026-11-03",
+      "shipped_on_board_date": "2026-11-03",
+      "shipper_name": "Kerala Coir Crafts Pvt Ltd",
+      "consignee_name": "Rotterdam Home Goods BV",
+      "notify_party": "Maas Customs Brokers BV",
+      "vessel": "MV LAKSHADWEEP SUN",
+      "voyage": "211E",
+      "port_of_loading": "INCOK",
+      "port_of_discharge": "NLRTM",
+      "invoice_no_ref": "KCC/26-27/EX/0089",
+      "total_packages": 420,
+      "gross_weight_kg": 7308,
+      "freight_terms": "Freight Collect"
+    },
+    "lines": [
+      {
+        "container_no": "LSSU3055128",
+        "seal_no": "LS22047719",
+        "packages": 420,
+        "gross_weight_kg": 7308
+      }
+    ]
+  }
+}
